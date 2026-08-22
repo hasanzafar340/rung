@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rung — Court Piece</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">♠</span><div><strong>RUNG</strong><small>COURT PIECE</small></div></div>
+    <div class="status">
+      <div><span>RUNG</span><b id="rungBadge">—</b></div>
+      <div><span>PHASE</span><b id="phaseLabel">1</b></div>
+      <div><span>TRICK</span><b id="trickLabel">0 / 13</b></div>
+    </div>
+    <button class="new-game" id="newGame">New Deal</button>
+  </header>
+
+  <main class="felt" id="felt">
+    <div class="table-shadow"></div>
+    <div class="player player-north" data-player="north">
+      <div class="nameplate"><span class="avatar">A</span><div><b>Arman</b><small>Computer</small></div><em id="northCount">13</em></div>
+      <div class="opponent-hand" id="northHand"></div>
+    </div>
+    <div class="player player-west" data-player="west">
+      <div class="nameplate"><span class="avatar">S</span><div><b>Sameer</b><small>Computer</small></div><em id="westCount">13</em></div>
+      <div class="side-hand" id="westHand"></div>
+    </div>
+    <div class="player player-east" data-player="east">
+      <div class="nameplate"><span class="avatar">Z</span><div><b>Zain</b><small>Computer</small></div><em id="eastCount">13</em></div>
+      <div class="side-hand" id="eastHand"></div>
+    </div>
+
+    <section class="table-center">
+      <div class="felt-logo"><span>RUNG</span><small>COURT PIECE</small></div>
+      <div class="center-info">
+        <div class="rung-pill" id="rungPill">RUNG <strong>—</strong></div>
+        <div class="rung-declared" id="rungDeclared">Rung is being declared…</div>
+        <div class="turn-message" id="turnMessage">Dealing…</div>
+      </div>
+      <div class="trick-area" id="trickArea">
+        <div class="slot slot-north" id="slot-north"></div>
+        <div class="slot slot-west" id="slot-west"></div>
+        <div class="slot slot-east" id="slot-east"></div>
+        <div class="slot slot-south" id="slot-south"></div>
+      </div>
+      <div class="phase-meter"><div id="phaseFill"></div></div>
+      <div class="phase-text" id="phaseText">Phase 1 · 0 tricks</div>
+    </section>
+
+    <section class="your-seat">
+      <div class="you-header"><div class="nameplate"><span class="avatar you">Y</span><div><b>You</b><small>Northstar</small></div></div><div class="turn-tag" id="youTag">WAITING</div></div>
+      <div class="hand" id="playerHand"></div>
+      <div class="hint" id="hint">Your cards will appear here.</div>
+    </section>
+  </main>
+
+  <div class="result-modal" id="resultModal" hidden>
+    <div class="result-card">
+      <div class="result-kicker">ROUND COMPLETE</div>
+      <h1 id="resultTitle">Well played.</h1>
+      <p id="resultSummary"></p>
+      <div class="result-stats" id="resultStats"></div>
+      <button class="primary" id="playAgain">Deal Again</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
